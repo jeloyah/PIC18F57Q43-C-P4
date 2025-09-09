@@ -6,7 +6,7 @@
 void PortA_Initialize(void)
 {
     /* Clear register */
-    LATA = 0xF0;
+    LATA = 0xE0;
     
     /* Pins as digital I/O */
     ANSELA = 0x00;
