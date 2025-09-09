@@ -14,28 +14,28 @@ void main(void) {
      switch(PORTA)   /* Read PORTA */
      {
          case 0x60:         /* Compare PortA with 0x70 (RA7 button is closed) */
-            LATF = 0x03;    /* RF3:RF0 = on-on-off-off */
+            LATF = 0x30;    /* RF3:RF0 = on-on-off-off */
             Delay_ms();     /* Delay subroutine */
-            LATF = 0x0C;    /* RF3:RF0 = off-off-on-on */
+            LATF = 0xC0;    /* RF3:RF0 = off-off-on-on */
             Delay_ms();     /* Delay subroutine */
             break;
          
          case 0xA0:         /* Compare PortA with 0xB0 (RA6 button is closed) */ 
-            LATF = 0x06;    /* RF3:RF0 = on-off-off-on */
+            LATF = 0x60;    /* RF3:RF0 = on-off-off-on */
             Delay_ms();     /* Delay subroutine */
-            LATF = 0x09;    /* RF3:RF0 = off-on-on-off */
+            LATF = 0x90;    /* RF3:RF0 = off-on-on-off */
             Delay_ms();     /* Delay subroutine */
             break;
              
          case 0xC0:         /* Compare PortA with 0xC0 (RA5 button is closed)*/
-            LATF = 0x0A;    /* RF3:RF0 = off-on-off-on */
+            LATF = 0xA0;    /* RF3:RF0 = off-on-off-on */
             Delay_ms();     /* Delay subroutine */
-            LATF = 0x05;    /* RF3:RF0 = on-off-on-off */
+            LATF = 0x50;    /* RF3:RF0 = on-off-on-off */
             Delay_ms();     /* Delay subroutine */          
             break;
                          
          default:           /* No button closed (all buttons opened) */
-            LATF = 0x0F;    /* RF3:RF0 = off-off-off-off */
+            LATF = 0xE0;    /* RF3:RF0 = off-off-off-off */
             break;
      } /* end switch */
         
